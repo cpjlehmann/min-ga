@@ -6,15 +6,20 @@ Author: Christopher Lehmann
 Version: 1.1
 */
 
-function min_ga() { ?>
+function min_ga() {
+	$ua_code = get_option( 'ua_code' );
+	if ( empty( $ua_code ) ) {
+		return;
+	}
+	?>
 
-<script async src="https://www.googletagmanager.com/gtag/js?id=<?php echo esc_attr( get_option('ua_code') ); ?>"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=<?php echo esc_attr( $ua_code ); ?>"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 
-  gtag('config', '<?php echo esc_attr( get_option('ua_code') ); ?>');
+  gtag('config', '<?php echo esc_attr( $ua_code ); ?>');
 </script>
 
 <?php }
